@@ -65,8 +65,8 @@ async function layout(tokenId){
  marks.forEach((m,i)=>{
   const w=m.image.width*dpi/m.grid.dpi;
   const h=m.image.height*dpi/m.grid.dpi;
-  const col=Math.floor(i/6),row=i%6;
-  changes.set(m.id,{x:bounds.max.x+8+col*(Math.max(w,90)+5),y:bounds.min.y+row*(h+3)});
+   const y=marks.slice(0,i+1).reduce((sum,b)=>sum+b.image.height*dpi/b.grid.dpi+3,0);
+  changes.set(m.id,{x:(bounds.min.x+bounds.max.x-w)/2,y:bounds.min.y-8-y});
  });
  await OBR.scene.items.updateItems(marks,drafts=>{for(const m of drafts){const pos=changes.get(m.id);if(pos)m.position=pos}});
 }
@@ -82,7 +82,7 @@ async function change(name,enabled){
     const tokenBounds=await OBR.scene.items.getItemBounds([id]);
     const badge=buildImage({width:m.width,height:m.height,url:BASE+"marks/"+c.slug+".svg",mime:"image/svg+xml"},{dpi:m.dpi,offset:{x:0,y:0}})
       .name("Condição: "+name).description(c.description)
-      .position({x:tokenBounds.max.x+8,y:tokenBounds.min.y})
+      .position({x:(tokenBounds.min.x+tokenBounds.max.x-m.worldW)/2,y:tokenBounds.min.y-m.worldH-8})
       .layer("ATTACHMENT").attachedTo(id).locked(true).disableHit(true)
       .metadata({[KEY]:name}).build();
     await OBR.scene.items.addItems([badge]);
@@ -107,6 +107,7 @@ OBR.onReady(async()=>{
   $("clear").onclick=()=>void clearAll();
   $("search").oninput=render;
   await refresh(true);
+  if(new URLSearchParams(location.search).has('context')&&chosen)await layout(chosen);
   OBR.scene.onReadyChange(()=>void refresh().catch(e=>status(String(e))));
   OBR.scene.items.onChange(newItems=>{items=newItems;tokens=items.filter(i=>i.type==="IMAGE"&&i.layer==="CHARACTER"&&!isMark(i));if(!tokens.some(t=>t.id===chosen))chosen=tokens[0]?.id||"";render()});
  }catch(e){status("Erro de inicialização: "+(e?.message||e))}
