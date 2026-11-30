@@ -1,182 +1,182 @@
 export const CONDITIONS = [
   {
     "name": "Abalado",
-    "description": "Sofre penalidade em testes. Se ficar abalado novamente, torna-se apavorado. Condição de medo.",
+    "description": "O personagem sofre –1d20 em testes. Se ficar abalado novamente, em vez disso fica apavorado. Condição de medo.",
     "slug": "abalado"
   },
   {
     "name": "Agarrado",
-    "description": "Fica desprevenido e imóvel, sofre penalidade em testes de ataque e só pode atacar com armas leves. Pode se soltar com uma ação padrão e um teste de Atletismo contra a manobra. Condição de paralisia.",
+    "description": "O personagem fica desprevenido e imóvel, sofre –1d20 em testes de ataque e só pode atacar com armas leves. Um personagem fazendo um ataque à distância contra um alvo envolvido na manobra agarrar tem 50% de chance de acertar o alvo errado. Condição de paralisia.",
     "slug": "agarrado"
   },
   {
     "name": "Alquebrado",
-    "description": "O custo em pontos de esforço de habilidades e rituais aumenta em +1. Condição mental.",
+    "description": "O custo em pontos de esforço das habilidades e dos rituais do personagem aumenta em +1. Condição mental.",
     "slug": "alquebrado"
   },
   {
     "name": "Apavorado",
-    "description": "Sofre penalidade em testes de perícia e deve fugir da fonte de seu medo da maneira mais eficiente possível. Se não puder fugir, pode agir, mas não pode se aproximar voluntariamente da fonte do medo. Condição de medo.",
+    "description": "O personagem sofre –2d20 em testes de perícia e deve fugir da fonte do medo da maneira mais eficiente possível (mas pode parar de fazê-lo assim que a perder de vista ou se afastar mais do que alcance médio). Se não puder, poderá agir, mas não poderá se aproximar voluntariamente da fonte do medo. Condição de medo.",
     "slug": "apavorado"
   },
   {
     "name": "Asfixiado",
-    "description": "Não pode respirar. Fica limitado em suas ações e pode perder PV até cair inconsciente; o tempo que aguenta depende de seu Vigor e das regras de sufocamento.",
+    "description": "O personagem não pode respirar. Um personagem asfixiado pode prender a respiração por um número de rodadas igual ao seu Vigor. Depois disso, deve fazer um teste de Fortitude por rodada (DT 5 + 5 por teste anterior). Se falhar, cai inconsciente e perde 1d6 PV por rodada até respirar novamente ou morrer.",
     "slug": "asfixiado"
   },
   {
     "name": "Atordoado",
-    "description": "Fica desprevenido e não pode realizar ações. Condição mental.",
+    "description": "O personagem fica desprevenido e não pode fazer ações. Condição mental.",
     "slug": "atordoado"
   },
   {
     "name": "Caído",
-    "description": "Fica deitado no chão. Seu deslocamento é reduzido e sofre penalidades contra ataques corpo a corpo; ataques à distância contra você sofrem penalidade. Levantar-se exige uma ação de movimento.",
+    "description": "Deitado no chão. O personagem sofre –2d20 em ataques corpo a corpo e seu deslocamento é reduzido a 1,5m. Além disso, sofre –5 na Defesa contra ataques corpo a corpo, mas recebe +5 na Defesa contra ataques à distância.",
     "slug": "caido"
   },
   {
     "name": "Cego",
-    "description": "Não enxerga, fica desprevenido e lento, não pode fazer testes de Percepção para observar e sofre penalidades em testes dependentes da visão, incluindo ataques.",
+    "description": "O personagem fica desprevenido e lento, não pode fazer testes de Percepção para observar e sofre –2d20 em testes de perícias baseadas em Agilidade ou Força. Todos os alvos de seus ataques recebem camuflagem total. Você é considerado cego enquanto estiver em uma área de escuridão total, a menos que algo lhe permita perceber no escuro. Condição de sentidos.",
     "slug": "cego"
   },
   {
     "name": "Confuso",
-    "description": "Age de modo aleatório. No início de cada turno, role 1d6 para determinar se se move, não age, ataca alguém próximo ou age normalmente. Condição mental.",
+    "description": "O personagem comporta-se de modo aleatório. Role 1d6 no início de seus turnos: 1) Movimenta-se em uma direção escolhida por uma rolagem de 1d8; 2-3) Não pode fazer ações e fica balbuciando de forma incoerente; 4-5) Usa a arma que estiver empunhando para atacar o ser mais próximo, ou a si mesmo se estiver sozinho (nesse caso, apenas role o dano); 6) A condição termina e pode agir normalmente. Condição mental.",
     "slug": "confuso"
   },
   {
     "name": "Debilitado",
-    "description": "Sofre penalidade em testes de Agilidade, Força e Vigor. Se ficar debilitado novamente, torna-se inconsciente.",
+    "description": "O personagem sofre –2d20 em testes de Agilidade, Força e Vigor. Se o personagem ficar debilitado novamente, em vez disso fica inconsciente.",
     "slug": "debilitado"
   },
   {
     "name": "Desprevenido",
-    "description": "Está despreparado para reagir. Sofre –5 na Defesa e em testes de Reflexos. Não percebe inimigos que não possa perceber.",
+    "description": "Despreparado para reagir. O personagem sofre –5 na Defesa e –1d20 Reflexos. Você fica desprevenido contra inimigos que não possa perceber.",
     "slug": "desprevenido"
   },
   {
     "name": "Doente",
-    "description": "Está acometido por uma doença; os efeitos variam conforme a doença.",
+    "description": "Sob efeito de uma doença.",
     "slug": "doente"
   },
   {
     "name": "Em Chamas",
-    "description": "Está pegando fogo. No início de seus turnos sofre 1d6 pontos de dano de fogo. Pode gastar uma ação padrão para apagar o fogo com as mãos. Imersão em água também apaga as chamas.",
+    "description": "O personagem está pegando fogo. No início de seus turnos, sofre 1d6 pontos de dano de fogo. O personagem pode gastar uma ação padrão para apagar o fogo com as mãos. Imersão em água também apaga as chamas.",
     "slug": "em-chamas"
   },
   {
     "name": "Enjoado",
-    "description": "Pode realizar apenas uma ação padrão ou uma ação de movimento por rodada, não ambas.",
+    "description": "O personagem só pode realizar uma ação padrão ou de movimento (não ambas) por rodada.",
     "slug": "enjoado"
   },
   {
     "name": "Enredado",
-    "description": "Fica lento e vulnerável e sofre penalidade em testes de ataque. Condição de paralisia.",
+    "description": "O personagem fica lento, vulnerável e sofre –1d20 em testes de ataque. Condição de paralisia.",
     "slug": "enredado"
   },
   {
     "name": "Envenenado",
-    "description": "Está sob efeito de veneno. Os efeitos e a duração dependem do veneno. Dano recorrente de condições envenenado se acumula conforme a fonte.",
+    "description": "O efeito desta condição varia de acordo com o veneno. Pode ser outra condição (por exemplo, fraco ou enjoado) ou dano recorrente (por exemplo, 1d12 pontos de dano de veneno por rodada). A descrição do veneno determina a duração dele (caso nada seja dito, a condição dura pela cena). Dano recorrente de condições envenenado sempre se acumula (mesmo se as condições ou fontes que as causam forem iguais).",
     "slug": "envenenado"
   },
   {
     "name": "Esmorecido",
-    "description": "Sofre penalidade em testes de Intelecto e Presença. Condição mental.",
+    "description": "O personagem sofre –2d20 em testes de Intelecto e Presença. Condição mental.",
     "slug": "esmorecido"
   },
   {
     "name": "Exausto",
-    "description": "Fica debilitado, lento e vulnerável. Se ficar exausto novamente, torna-se inconsciente. Condição de fadiga.",
+    "description": "O personagem fica debilitado, lento e vulnerável. Se ficar exausto novamente, em vez disso fica inconsciente. Condição de fadiga.",
     "slug": "exausto"
   },
   {
     "name": "Fascinado",
-    "description": "Sua atenção fica presa em algo. Sofre penalidade em Percepção e não pode realizar ações além de observar aquilo que o fascinou. Ações hostis podem encerrar a condição. Condição mental.",
+    "description": "Com a atenção presa em alguma coisa. O personagem sofre –2d20 em Percepção e não pode fazer ações, exceto observar aquilo que o fascinou. Qualquer ação hostil contra o personagem anula esta condição. Balançar um ser fascinado para tirá-lo deste estado gasta uma ação padrão. Condição mental.",
     "slug": "fascinado"
   },
   {
     "name": "Fatigado",
-    "description": "Fica fraco e vulnerável. Se ficar fatigado novamente, torna-se exausto. Condição de fadiga.",
+    "description": "O personagem fica fraco e vulnerável. Se o personagem ficar fatigado novamente, em vez disso fica exausto. Condição de fadiga.",
     "slug": "fatigado"
   },
   {
     "name": "Fraco",
-    "description": "Sofre penalidade em testes de Agilidade, Força e Vigor. Se ficar fraco novamente, torna-se debilitado.",
+    "description": "O personagem sofre –1d20 em testes de Agilidade, Força e Vigor. Se ficar fraco novamente, em vez disso fica debilitado.",
     "slug": "fraco"
   },
   {
     "name": "Frustrado",
-    "description": "Sofre penalidade em testes de Intelecto e Presença. Se ficar frustrado novamente, torna-se esmorecido. Condição mental.",
+    "description": "O personagem sofre –1d20 em testes de Intelecto e Presença. Se ficar frustrado novamente, em vez disso fica esmorecido. Condição mental.",
     "slug": "frustrado"
   },
   {
     "name": "Imóvel",
-    "description": "Todas as formas de deslocamento do personagem são reduzidas a 0 m. Condição de paralisia.",
+    "description": "Todas as formas de deslocamento do personagem são reduzidas a 0m. Condição de paralisia.",
     "slug": "imovel"
   },
   {
     "name": "Inconsciente",
-    "description": "Fica indefeso e não pode fazer ações, incluindo reações. Balançar o personagem ou gastar uma ação padrão para acordá-lo pode ajudar, conforme a causa.",
+    "description": "O personagem fica indefeso e não pode fazer ações, incluindo reações. Balançar um ser para acordá-lo gasta uma ação padrão.",
     "slug": "inconsciente"
   },
   {
     "name": "Indefeso",
-    "description": "Fica desprevenido, sofre –10 na Defesa, falha automaticamente em testes de Reflexos e pode sofrer golpes de misericórdia.",
+    "description": "O personagem é considerado desprevenido, mas sofre –10 na Defesa, falha automaticamente em testes de Reflexos e pode sofrer golpes de misericórdia.",
     "slug": "indefeso"
   },
   {
     "name": "Lento",
-    "description": "Seu deslocamento é reduzido à metade, arredondado para baixo, e não pode correr nem fazer investidas. Condição de paralisia.",
+    "description": "Todas as formas de deslocamento do personagem são reduzidas à metade (arredonde para baixo para o primeiro incremento de 1,5m) e ele não pode correr ou fazer investidas. Condição de paralisia.",
     "slug": "lento"
   },
   {
     "name": "Machucado",
-    "description": "Está com menos da metade de seus pontos de vida totais.",
+    "description": "O personagem tem menos da metade de seus pontos de vida totais.",
     "slug": "machucado"
   },
   {
     "name": "Morrendo",
-    "description": "Está com 0 PV. Se iniciar três turnos morrendo na mesma cena, morre. A condição termina com um teste de Medicina (DT 20) ou outro efeito específico.",
+    "description": "Com 0 pontos de vida. Se iniciar três turnos morrendo na mesma cena (não necessariamente consecutivos), você morre. Esta condição só é encerrada com um teste de Medicina (DT 20) ou por efeitos específicos.",
     "slug": "morrendo"
   },
   {
     "name": "Ofuscado",
-    "description": "Sofre penalidade em testes de ataque e de Percepção. Condição de sentidos.",
+    "description": "O personagem sofre –1d20 em testes de ataque e de Percepção. Condição de sentidos.",
     "slug": "ofuscado"
   },
   {
     "name": "Paralisado",
-    "description": "Fica imóvel e indefeso e só pode realizar ações puramente mentais. Condição de paralisia.",
+    "description": "O personagem fica imóvel e indefeso e só pode realizar ações puramente mentais. Condição de paralisia.",
     "slug": "paralisado"
   },
   {
     "name": "Pasmo",
-    "description": "Não pode realizar ações. Condição mental.",
+    "description": "O personagem não pode fazer ações. Condição mental.",
     "slug": "pasmo"
   },
   {
     "name": "Petrificado",
-    "description": "Fica inconsciente e recebe resistência a dano 10.",
+    "description": "O personagem fica inconsciente e recebe resistência a dano 10.",
     "slug": "petrificado"
   },
   {
     "name": "Sangrando",
-    "description": "Tem um ferimento aberto. No início de seus turnos realiza um teste de Vigor (DT 20): se passar, remove a condição; se falhar, perde 1d6 PV e continua sangrando.",
+    "description": "Com um ferimento aberto. No início de seus turnos, o personagem deve fazer um teste de Vigor (DT 20). Se passar, estabiliza e remove essa condição. Se falhar, perde 1d6 pontos de vida e continua sangrando.",
     "slug": "sangrando"
   },
   {
     "name": "Surdo",
-    "description": "Não pode fazer testes de Percepção para ouvir e sofre penalidade em testes de Iniciativa. É considerado em condição ruim para lançar rituais. Condição de sentidos.",
+    "description": "O personagem não pode fazer testes de Percepção para ouvir e sofre –2d20 em testes de Iniciativa. Além disso, é considerado em condição ruim para lançar rituais. Condição de sentidos.",
     "slug": "surdo"
   },
   {
     "name": "Surpreendido",
-    "description": "Não está ciente de seus inimigos. Fica desprevenido e não pode fazer ações.",
+    "description": "Não ciente de seus inimigos. O personagem fica desprevenido e não pode fazer ações.",
     "slug": "surpreendido"
   },
   {
     "name": "Vulnerável",
-    "description": "Sofre –2 na Defesa.",
+    "description": "O personagem sofre –2 na Defesa.",
     "slug": "vulneravel"
   }
 ];
