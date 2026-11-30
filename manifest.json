@@ -1,14 +1,15 @@
 {
   "name": "Condições de Ordem",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "manifest_version": 1,
   "description": "Marcas de condições de Ordem Paranormal RPG em tokens do Owlbear Rodeo.",
   "icon": "https://eltopen.github.io/ordem-conditions/icon.svg",
   "action": {
     "title": "Condições de Ordem",
     "icon": "https://eltopen.github.io/ordem-conditions/icon.svg",
-    "popover": "https://eltopen.github.io/ordem-conditions/index.html?v=1",
+    "popover": "https://eltopen.github.io/ordem-conditions/index.html?v=2",
     "width": 420,
     "height": 650
-  }
+  },
+  "background_url": "https://eltopen.github.io/ordem-conditions/background.html"
 }
