@@ -32,7 +32,7 @@
     .condition[hidden]{display:none}
     .help{line-height:1.5;color:#afa4a4;font-size:11px}
     @media(hover:hover){.condition .toggle:hover{color:#f0b0b5}}
-  </style>
+  body.show-info main{width:50%;}#infoPanel{position:fixed;right:0;top:0;bottom:0;width:50%;overflow:auto;background:#242124;border-left:1px solid #655258;padding:14px;z-index:5}#infoPanel p{white-space:pre-wrap;font-size:13px;color:#f5f1ee}#infoClose{float:right;padding:0 10px}#infoPanel[hidden]{display:none}</style>
 </head>
 <body>
 <header><div class="eyebrow">Ordem Paranormal RPG</div><h1>Condições</h1><p>Marcas com apenas o nome, presas ao token.</p></header>
@@ -49,5 +49,5 @@
  </section>
  <div class="help">No computador, passe o mouse sobre o nome de uma condição neste painel para ver um resumo. No celular, toque em ⓘ. As marcas no mapa mostram só o nome e acompanham o token.</div>
 </main>
-<script type="module" src="./app.js?v=3"></script>
+<aside id="infoPanel" hidden><button id="infoClose" aria-label="Fechar">×</button><h2 id="infoTitle"></h2><p id="infoText"></p></aside><script type="module" src="./app.js?v=4"></script>
 </body></html>
