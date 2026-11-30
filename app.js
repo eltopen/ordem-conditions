@@ -1,6 +1,8 @@
 import OBR, {buildImage} from "https://esm.sh/@owlbear-rodeo/sdk@3";
 import {CONDITIONS} from "./conditions.js";
 const BASE="https://eltopen.github.io/ordem-conditions/",KEY="com.eltopen.ordem-conditions/condition";
+const DEPS={"Agarrado":["Desprevenido","Imóvel"],"Atordoado":["Desprevenido"],"Cego":["Desprevenido","Lento"],"Enredado":["Lento","Vulnerável"],"Exausto":["Debilitado","Lento","Vulnerável"],"Fatigado":["Fraco","Vulnerável"],"Inconsciente":["Indefeso"],"Paralisado":["Imóvel","Indefeso"],"Petrificado":["Inconsciente"],"Indefeso":["Desprevenido"],"Surpreendido":["Desprevenido"]}, MANUAL=KEY+"/manual";
+function expand(roots){const out=new Set();function visit(n){if(out.has(n))return;out.add(n);for(const d of DEPS[n]||[])visit(d)}for(const n of roots)visit(n);return out}
 const byName=new Map(CONDITIONS.map(c=>[c.name,c]));
 const $=id=>document.getElementById(id);
 let tokens=[],items=[],chosen="",busy=false,sceneReady=false;
@@ -34,7 +36,7 @@ function render(){
   const row=text("div",undefined,"condition"+(active.has(c.name)?" is-active":""));
   const toggle=text("button",undefined,"toggle");toggle.type="button";toggle.disabled=busy||!chosenToken;toggle.title=c.description;toggle.setAttribute("aria-label",(active.has(c.name)?"Remover ":"Aplicar ")+c.name);
   toggle.append(text("span",undefined,"mark"),text("span",c.name));
-  toggle.onclick=()=>void change(c.name,!active.has(c.name));
+  const manual=getMarks(chosen).some(m=>m.metadata[KEY]===c.name&&m.metadata[MANUAL]!==false); toggle.onclick=()=>void change(c.name,!manual); if(active.has(c.name)&&!manual){toggle.append(text("span","(automática)","muted"));toggle.title=c.description+" — Clique para aplicar também manualmente.";}
   const info=text("button","ⓘ","info");info.type="button";info.title="Ver descrição de "+c.name;info.setAttribute("aria-label","Ver descrição de "+c.name);
   const detail=describe(c);detail.id="detail-"+c.slug;detail.hidden=true;
   info.onclick=()=>{detail.hidden=!detail.hidden};
@@ -76,17 +78,26 @@ async function change(name,enabled){
  try{
   const id=chosen;
   const all=await OBR.scene.items.getItems();
-  const exists=all.filter(i=>i.attachedTo===id&&isMark(i)&&i.metadata[KEY]===name);
-  if(enabled&&!exists.length){
-    const c=byName.get(name),dpi=await OBR.scene.grid.getDpi(),m=labelMetrics(c,dpi);
-    const tokenBounds=await OBR.scene.items.getItemBounds([id]);
-    const badge=buildImage({width:m.width,height:m.height,url:BASE+"marks/"+c.slug+".svg",mime:"image/svg+xml"},{dpi:m.dpi,offset:{x:0,y:0}})
-      .name("Condição: "+name).description(c.description)
+  const existing=all.filter(i=>i.attachedTo===id&&isMark(i));
+  const roots=new Set(existing.filter(i=>i.metadata[MANUAL]!==false).map(i=>i.metadata[KEY]));
+  if(enabled)roots.add(name);else roots.delete(name);
+  const wanted=expand(roots);
+  const remove=existing.filter(i=>!wanted.has(i.metadata[KEY]));
+  if(remove.length)await OBR.scene.items.deleteItems(remove.map(i=>i.id));
+  const retained=existing.filter(i=>wanted.has(i.metadata[KEY]));
+  if(retained.length)await OBR.scene.items.updateItems(retained,drafts=>{for(const m of drafts)m.metadata[MANUAL]=roots.has(m.metadata[KEY])});
+  const dpi=await OBR.scene.grid.getDpi(),tokenBounds=await OBR.scene.items.getItemBounds([id]);
+  const added=[];
+  for(const n of wanted){
+    if(retained.some(i=>i.metadata[KEY]===n))continue;
+    const c=byName.get(n),m=labelMetrics(c,dpi);
+    added.push(buildImage({width:m.width,height:m.height,url:BASE+"marks/"+c.slug+".svg",mime:"image/svg+xml"},{dpi:m.dpi,offset:{x:0,y:0}})
+      .name("Condição: "+n).description(c.description)
       .position({x:(tokenBounds.min.x+tokenBounds.max.x-m.worldW)/2,y:tokenBounds.min.y-m.worldH-8})
       .layer("ATTACHMENT").attachedTo(id).locked(true).disableHit(true)
-      .metadata({[KEY]:name}).build();
-    await OBR.scene.items.addItems([badge]);
-  }else if(!enabled&&exists.length)await OBR.scene.items.deleteItems(exists.map(m=>m.id));
+      .metadata({[KEY]:n,[MANUAL]:roots.has(n)}).build());
+  }
+  if(added.length)await OBR.scene.items.addItems(added);
   await layout(id);await refresh();
  }catch(e){status("Erro ao atualizar condição: "+(e?.message||e))}
  finally{setBusy(false);render()}
