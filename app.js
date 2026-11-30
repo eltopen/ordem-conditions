@@ -1,5 +1,5 @@
 import OBR, {buildImage} from "https://esm.sh/@owlbear-rodeo/sdk@3";
-import {CONDITIONS} from "./conditions.js";
+import {CONDITIONS} from "./conditions.js?v=4";
 const BASE="https://eltopen.github.io/ordem-conditions/",KEY="com.eltopen.ordem-conditions/condition";
 const DEPS={"Agarrado":["Desprevenido","Imóvel"],"Atordoado":["Desprevenido"],"Cego":["Desprevenido","Lento"],"Enredado":["Lento","Vulnerável"],"Exausto":["Debilitado","Lento","Vulnerável"],"Fatigado":["Fraco","Vulnerável"],"Inconsciente":["Indefeso"],"Paralisado":["Imóvel","Indefeso"],"Petrificado":["Inconsciente"],"Indefeso":["Desprevenido"],"Surpreendido":["Desprevenido"]}, MANUAL=KEY+"/manual";
 function expand(roots){const out=new Set();function visit(n){if(out.has(n))return;out.add(n);for(const d of DEPS[n]||[])visit(d)}for(const n of roots)visit(n);return out}
@@ -12,6 +12,7 @@ function getMarks(tokenId){return items.filter(item=>item.attachedTo===tokenId&&
 function currentToken(){return tokens.find(t=>t.id===chosen)}
 function setBusy(value){busy=value;for(const id of ["tokens","selected","refresh","clear"])$(id).disabled=value;document.querySelectorAll(".toggle").forEach(b=>b.disabled=value)}
 function text(tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
+function showInfo(c){$("infoTitle").textContent=c.name;$("infoText").textContent=c.description;$("infoPanel").hidden=false;document.body.classList.add("show-info")}
 function describe(c){const d=text("div",c.description,"description");return d}
 function render(){
  const chosenToken=currentToken(),active=new Set(getMarks(chosen).map(item=>item.metadata[KEY]));
@@ -26,7 +27,7 @@ function render(){
   chip.append(text("span",c.name));
   chip.title=c.description;
   const info=text("button","ⓘ");info.type="button";info.title="Ver descrição";info.setAttribute("aria-label","Ver descrição de "+c.name);
-  info.onclick=()=>{const target=document.getElementById("detail-"+c.slug);if(target){target.hidden=false;target.scrollIntoView({block:"nearest"})}};
+  info.onclick=()=>showInfo(c);
   chip.append(info);list.append(chip);
  }
  $("clear").disabled=busy||!chosenToken||!active.size;
@@ -39,8 +40,8 @@ function render(){
   const manual=getMarks(chosen).some(m=>m.metadata[KEY]===c.name&&m.metadata[MANUAL]!==false); toggle.onclick=()=>void change(c.name,!manual); if(active.has(c.name)&&!manual){toggle.append(text("span","(automática)","muted"));toggle.title=c.description+" — Clique para aplicar também manualmente.";}
   const info=text("button","ⓘ","info");info.type="button";info.title="Ver descrição de "+c.name;info.setAttribute("aria-label","Ver descrição de "+c.name);
   const detail=describe(c);detail.id="detail-"+c.slug;detail.hidden=true;
-  info.onclick=()=>{detail.hidden=!detail.hidden};
-  row.append(toggle,info,detail);container.append(row);
+  info.onclick=()=>showInfo(c);
+  row.append(toggle,info);container.append(row);
  }
 }
 async function refresh(preferSelection=false){
@@ -112,6 +113,8 @@ async function clearAll(){
 }
 OBR.onReady(async()=>{
  try{
+  if(await OBR.player.getRole()!=="GM"){document.body.replaceChildren(text("p","Extensão exclusiva do mestre (GM)."));return;}
+  $("infoClose").onclick=()=>{$("infoPanel").hidden=true;document.body.classList.remove("show-info")};
   $("tokens").onchange=e=>{chosen=e.target.value;render()};
   $("selected").onclick=()=>void refresh(true).catch(e=>status(String(e)));
   $("refresh").onclick=()=>void refresh().catch(e=>status(String(e)));
