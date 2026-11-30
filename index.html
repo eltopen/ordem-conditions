@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Condições — Ordem Paranormal</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#161719;color:#f5f1ee;font:14px system-ui,sans-serif}
+    header{padding:16px 16px 12px;background:#201d20;border-bottom:1px solid #45393b}
+    .eyebrow{font-size:10px;letter-spacing:.19em;color:#c38b8b;text-transform:uppercase;font-weight:700}
+    h1{margin:5px 0 4px;font-size:20px;letter-spacing:.04em;font-family:Georgia,serif}
+    p{margin:0;color:#b4acac;font-size:12px;line-height:1.5}
+    main{padding:12px 14px 20px;display:grid;gap:12px}
+    .status{min-height:19px;color:#e9b2a4;font-size:12px}
+    .box{background:#242124;border:1px solid #4a3a3e;border-radius:9px;padding:11px}
+    label.heading{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#d1b5b4;margin-bottom:8px;font-weight:bold}
+    select,input,button{font:inherit}
+    select,input[type=search]{width:100%;border:1px solid #655258;border-radius:6px;padding:9px;background:#151619;color:#f5f1ee}
+    .actions{display:flex;gap:7px;margin-top:8px}.actions button{flex:1}
+    button{border:1px solid #655054;color:#f4e7e5;background:#342a2d;border-radius:6px;min-height:34px;cursor:pointer}
+    button:hover{background:#493136}button:focus-visible{outline:2px solid #d7a2a2}
+    button:disabled{opacity:.45;cursor:default}
+    .muted{color:#ada2a5}.small{font-size:12px}
+    #active{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .chip{display:inline-flex;align-items:center;border:1px solid #8a454f;border-radius:5px;background:#592a32;color:#fff;font-size:12px;gap:4px;padding-left:8px}
+    .chip button{padding:0 6px;min-height:28px;border:0;background:transparent}
+    .condition{display:grid;grid-template-columns:1fr auto;align-items:start;gap:6px;border-bottom:1px solid #383137;padding:7px 0}
+    .condition:last-child{border:0}.condition .toggle{border:0;background:transparent;text-align:left;display:flex;align-items:center;gap:10px;padding:3px 0;min-height:32px;font-weight:600;width:100%}
+    .mark{width:13px;height:13px;flex:none;border:1px solid #ab6168;border-radius:3px;background:#3e2029}
+    .condition.is-active .mark{background:#cf7980;border-color:#e9a0a6;box-shadow:0 0 0 2px #5e3039}
+    .info{width:32px;min-width:32px;min-height:32px;border:1px solid #6c5860;border-radius:50%;background:#302b31;font-weight:bold}
+    .description{grid-column:1/-1;border-left:3px solid #bb747b;background:#1b1c20;padding:9px 10px;margin:0 0 5px;font-size:12px;line-height:1.55;color:#eee6e6}
+    .condition[hidden]{display:none}
+    .help{line-height:1.5;color:#afa4a4;font-size:11px}
+    @media(hover:hover){.condition .toggle:hover{color:#f0b0b5}}
+  </style>
+</head>
+<body>
+<header><div class="eyebrow">Ordem Paranormal RPG</div><h1>Condições</h1><p>Marcas com apenas o nome, presas ao token.</p></header>
+<main>
+ <div id="status" class="status" role="status">Conectando ao Owlbear...</div>
+ <section class="box"><label class="heading" for="tokens">Token</label><select id="tokens"><option>Carregando...</option></select>
+  <div class="actions"><button id="selected">Usar selecionado</button><button id="refresh">Atualizar</button></div>
+ </section>
+ <section class="box"><label class="heading">Condições aplicadas</label><div id="active" class="small muted">Nenhuma.</div>
+  <div class="actions"><button id="clear">Remover todas do token</button></div>
+ </section>
+ <section class="box"><label class="heading" for="search">Adicionar ou remover</label><input id="search" type="search" placeholder="Buscar condição..." autocomplete="off">
+  <div id="conditions"></div>
+ </section>
+ <div class="help">No computador, passe o mouse sobre o nome de uma condição neste painel para ver um resumo. No celular, toque em ⓘ. As marcas no mapa mostram só o nome e acompanham o token.</div>
+</main>
+<script type="module" src="./app.js?v=1"></script>
+</body></html>
